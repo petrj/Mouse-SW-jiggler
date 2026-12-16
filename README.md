@@ -1,4 +1,4 @@
-# Mouse.SW.Jiggler
+# Mouse SW jiggler
 
 A lightweight Windows PowerShell utility that periodically moves the mouse one pixel to the right and back again. This helps prevent Windows from detecting an idle session and can keep applications or remote sessions from locking or switching to an inactive state.
 
