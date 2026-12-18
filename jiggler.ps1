@@ -1,3 +1,4 @@
+if ($IsWindows -or $env:OS -eq "Windows_NT") {
 $code = @"
 using System;
 using System.Runtime.InteropServices;
@@ -48,12 +49,27 @@ public class MouseLockReset {
 "@
 
 Add-Type -TypeDefinition $code -Language CSharp
+}
+
+function Invoke-Nudge {
+    if ($IsWindows -or $env:OS -eq "Windows_NT") {
+        [MouseLockReset]::Nudge()
+    } elseif (Get-Command xdotool -ErrorAction SilentlyContinue -and $env:XDG_SESSION_TYPE -ne "wayland") {
+        xdotool mousemove_relative -- 1 0
+        xdotool mousemove_relative -- -1 0
+    } elseif (Get-Command ydotool -ErrorAction SilentlyContinue) {
+        ydotool mousemove -x 1 -y 0
+        ydotool mousemove -x -1 -y 0
+    } else {
+        throw "Linux requires 'xdotool' (X11) or 'ydotool' (Wayland). Install one of them."
+    }
+}
 
 $IntervalSeconds = 30
 Write-Host "Mouse lock-reset running every $IntervalSeconds s. Press Ctrl+C to stop..." -ForegroundColor Green
 
 while ($true) {
     Start-Sleep -Seconds $IntervalSeconds
-    [MouseLockReset]::Nudge()
-	Write-Host ("[" + [DateTime]::Now.ToString("HH:MM::ss") + "] jiggling mouse...")
+    Invoke-Nudge
+    Write-Host ("[" + [DateTime]::Now.ToString("HH:mm:ss") + "] jiggling mouse...")
 }

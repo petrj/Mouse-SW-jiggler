@@ -4,13 +4,15 @@ A lightweight Windows PowerShell utility that periodically moves the mouse one p
 
 ## Requirements
 
-- Windows
-- Windows PowerShell or PowerShell
+- Windows, or Linux with `pwsh` (PowerShell 7) and `xdotool` (X11) or `ydotool` (Wayland)
+- PowerShell (Windows PowerShell or `pwsh`)
 - Permission to run local PowerShell scripts
 
 ## Usage
 
 For the easiest way to start the utility, double-click `start-jiggler.bat`.
+
+On Linux run `./start-jiggler.sh`.
 
 Alternatively, open PowerShell and run the script directly:
 
